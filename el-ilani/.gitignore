@@ -1,12 +1,9 @@
-# Ege Demir Solar baskı varlıkları (gitignore yardımcı)
-
 # Ham stok fotoğraflar (yeniden indirilebilir); baskıya hazır türevler commit edilir
-el-ilani/assets/hero-house.jpg
-el-ilani/assets/hero-alt.jpg
-el-ilani/assets/hero-roof.jpg
-el-ilani/assets/hero-solar.jpg
+assets/hero-house.jpg
+assets/hero-alt.jpg
+assets/hero-roof.jpg
+assets/hero-solar.jpg
 
-# Python
 __pycache__/
 *.pyc
 .venv/
