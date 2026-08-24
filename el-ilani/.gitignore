@@ -1,0 +1,9 @@
+# Ham stok fotoğraflar (yeniden indirilebilir); baskıya hazır türevler commit edilir
+assets/hero-house.jpg
+assets/hero-alt.jpg
+assets/hero-roof.jpg
+assets/hero-solar.jpg
+
+__pycache__/
+*.pyc
+.venv/
