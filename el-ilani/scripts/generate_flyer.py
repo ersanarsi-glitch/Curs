@@ -399,6 +399,11 @@ def build_pdf(path: Path) -> None:
     c.drawString(MARK_MARGIN, 3.2 * mm, "A5 148×210 mm  |  Bleed 3 mm  |  CMYK  |  300 DPI  |  Tek yüz el ilanı")
     c.drawRightString(PAGE_W - MARK_MARGIN, 3.2 * mm, "EGE DEMİR SOLAR — MATBAA DOSYASI")
 
+    # Imposition reads TrimBox. Unset boxes default to the media box, which
+    # includes the crop-mark margin, so the cut would be 174×236 mm instead of A5.
+    c.setTrimBox((OX, OY, OX + TRIM_W, OY + TRIM_H))
+    c.setBleedBox((OX - BLEED, OY - BLEED, OX + TRIM_W + BLEED, OY + TRIM_H + BLEED))
+
     c.showPage()
     c.save()
     print(f"Wrote {path}")
