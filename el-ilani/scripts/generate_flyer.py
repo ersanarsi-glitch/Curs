@@ -22,6 +22,7 @@ from pathlib import Path
 
 from reportlab.lib.colors import CMYKColor, Color
 from reportlab.lib.units import mm
+from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
@@ -72,6 +73,36 @@ def wrap_text(c: canvas.Canvas, text: str, font: str, size: float, max_w: float)
     if cur:
         lines.append(cur)
     return lines
+
+
+def draw_image_cover(
+    c: canvas.Canvas,
+    path: Path,
+    x: float,
+    y: float,
+    box_w: float,
+    box_h: float,
+) -> None:
+    """Scale an image to cover a box, preserving aspect ratio.
+
+    Fitting the image inside the box letterboxes it. The hero photo is wider
+    than the 154×91 mm bleed slot is tall relative to the photo, so a fit
+    leaves white strips inside the A5 trim.
+    """
+    img = ImageReader(str(path))
+    iw, ih = img.getSize()
+    scale = max(box_w / iw, box_h / ih)
+    draw_w = iw * scale
+    draw_h = ih * scale
+    c.drawImage(
+        img,
+        x + (box_w - draw_w) / 2,
+        y + (box_h - draw_h) / 2,
+        width=draw_w,
+        height=draw_h,
+        preserveAspectRatio=False,
+        mask="auto",
+    )
 
 
 def draw_crop_marks(c: canvas.Canvas) -> None:
@@ -243,15 +274,13 @@ def build_pdf(path: Path) -> None:
     hero = ASSETS / "hero-print-cmyk.jpg"
     if not hero.exists():
         hero = ASSETS / "hero-print-rgb.jpg"
-    c.drawImage(
-        str(hero),
+    draw_image_cover(
+        c,
+        hero,
         OX - BLEED,
         OY + TRIM_H - hero_h,
-        width=TRIM_W + 2 * BLEED,
-        height=hero_h + BLEED,
-        preserveAspectRatio=True,
-        anchor="c",
-        mask="auto",
+        TRIM_W + 2 * BLEED,
+        hero_h + BLEED,
     )
 
     # Soft fade to white
